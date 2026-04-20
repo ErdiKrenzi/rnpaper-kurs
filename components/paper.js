@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { View, ScrollView, StyleSheet } from "react-native";
 
+
+
 import {
     Appbar,
     Text,
@@ -150,22 +152,119 @@ const [kerko,setKerko] = useState("")
 
                 </Card>
  
- <Text  variant="titleMedium" style={styles.sectionTitle}>
-                    Checkbox
-                </Text>
+    <Text variant="titleMedium" style={styles.sectionTitle}>
+        Checkbox
+      </Text>
 
-
-                <View style={{ flexDirection:"row", alignItems :"center", marginTop:10}}>
-
-
-                    <Checkbox
-                    status={checked ? "checked" : "unchecked"}
-                    color="blue" />
-                    <Text>Pranoj kushtet</Text>
-                    </View>
-                    
-            </ScrollView>
+      <View style={{ flexDirection: "row", alignItems: "center", marginTop: 10 }}>
+        <Checkbox
+          status={checked ? "checked" : "unchecked"}
+          onPress={() => setChecked(!checked)}
+          color="blue"
+        />
+        <Text>Pranoj kushtet</Text>
         </View>
+                    
+
+               
+
+        <Text variant="titleMedium" style={styles.sectionTitle}>
+        Zgjedh kursin
+        </Text>
+
+        <RadioButton.Group
+        onValueChange={(value) => setKursi(value)}
+        value={kursi}
+        >
+        <RadioButton.Item label="React Native" value="react-native" />
+        <RadioButton.Item label="PHP" value="php" />
+        <RadioButton.Item label="Python" value="python" />
+        </RadioButton.Group>
+
+
+            <Text variant="titleMedium" style={styles.sectionTitle}>
+                Chips
+        </Text>
+        <View style={styles.rowWrap}>
+            <Chip style={styles.chip} >JavaScript</Chip>
+            <Chip style={styles.chip} >Java</Chip>
+            <Chip style={styles.chip} >Python</Chip>
+            <Chip style={styles.chip} >java</Chip>
+            <Chip style={styles.chip} >C</Chip>
+          
+        </View>
+  <Text variant="titleMedium" style={styles.sectionTitle}>
+                Menu
+        </Text>
+
+        <Menu style={styles.Menu}
+        visible={Menuvisible}
+        onDismiss={() => setMenuVisible(false)}
+        anchor={
+            <Button mode="outlined" onPress={() => setMenuVisible(true)}>
+            Hap menun
+            </Button>
+        }
+
+
+        >
+            <Menu.Item style={styles.Menu} onPress={() => SetMenuVisible(false)} title="Profili" />
+            <Menu.Item  style={styles.Menu} onPress={() => SetMenuVisible(false)} title="Settings" />
+            <Menu.Item style={styles.Menu} onPress={() => SetMenuVisible(false)} title="Dil" />
+        </Menu>
+
+        <Text variant="titleMedium" style={styles.sectionTitle}>
+            Dialog
+        </Text>
+        <Button mode="contained" onPress={() => setDialogVisible(true)}>
+            Hap dialogun
+        </Button>
+
+
+
+            </ScrollView>
+            <Snackbar
+            visible={snackbarVisible}
+            onDismiss={() => setSnackbarVisible(false)}
+            duration={3000}
+            action={{
+                label:"Mbyll",
+                icon:"close",
+                onPress: () => setSnackbarVisible(false),
+            
+            }}
+            >
+                Regjistrimi u krye me sukses!
+            </Snackbar>
+
+
+
+                <Portal>
+                    <Dialog
+                    visible={dialogVisible}
+                    onDismiss={() => setDialogVisible(false)}
+                    >
+                        <Dialog.Title>Konfirmimi</Dialog.Title>
+                        <Dialog.Content>
+                            <Text>A desheironi ta mbyllni kete dialog ?</Text>
+                        </Dialog.Content>
+                        <Dialog.Actions>
+                            <Button onPress={() => setDialogVisible(true)}>Jo</Button>
+                            <Button onPress={() => setDialogVisible(false)}>Po</Button>
+                        </Dialog.Actions>
+                    </Dialog>
+                </Portal>
+
+                <FAB
+                icon="plus"
+                style={styles.fab}
+                onPress={() => setDialogVisible(true)}
+
+
+                
+                />
+        </View>
+
     );
 }
 
@@ -213,5 +312,18 @@ const styles = StyleSheet.create({
     },
     card:{
         marginTop:10
+    },
+    chip :{
+        marginRight:8,
+        marginBottom:8,
+    },
+    Menu:{
+        width:"50%",
+    padding: 10,},
+    fab:{
+        position:"absolute",
+        right:16,
+        bottom:16,
     }
+    
 });
